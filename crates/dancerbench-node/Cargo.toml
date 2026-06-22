@@ -1,0 +1,50 @@
+[package]
+name = "dancerbench-node"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Composition root for DancerBench: CLI, GraphQL server, and benchmarks."
+default-run = "dancerbench"
+
+[lib]
+name = "dancerbench_node"
+path = "src/lib.rs"
+
+[[bin]]
+name = "dancerbench"
+path = "src/main.rs"
+
+[features]
+default = []
+llm = ["dancerbench-ai/llm"]
+
+[dependencies]
+dancerbench-types = { workspace = true }
+dancerbench-core = { workspace = true }
+dancerbench-infra = { workspace = true }
+dancerbench-ai = { workspace = true }
+dancerbench-api = { workspace = true }
+async-graphql = { workspace = true }
+async-graphql-axum = { workspace = true }
+axum = { workspace = true }
+tower-http = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+metrics = { workspace = true }
+metrics-exporter-prometheus = { workspace = true }
+clap = { workspace = true }
+dotenvy = { workspace = true }
+anyhow = { workspace = true }
+chrono = { workspace = true }
+
+[dev-dependencies]
+tower = { workspace = true }
+criterion = { workspace = true }
+
+[[bench]]
+name = "percentile_bench"
+harness = false

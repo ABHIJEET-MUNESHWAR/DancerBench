@@ -1,0 +1,86 @@
+{
+  "info": {
+    "name": "DancerBench",
+    "description": "GraphQL API for the DancerBench Agave-vs-Firedancer benchmark harness. The harness is generic over a pluggable Target; queries read results, mutations run benchmarks, and a subscription streams events.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" }
+  ],
+  "item": [
+    {
+      "name": "Health (live)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health/live" }
+    },
+    {
+      "name": "Health (ready)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health/ready" }
+    },
+    {
+      "name": "Metrics",
+      "request": { "method": "GET", "url": "{{baseUrl}}/metrics" }
+    },
+    {
+      "name": "Query: apiVersion + targets + resultCount",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/graphql",
+        "body": { "mode": "raw", "raw": "{\"query\":\"{ apiVersion targets resultCount }\"}" }
+      }
+    },
+    {
+      "name": "Mutation: run (single target/workload)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/graphql",
+        "body": { "mode": "raw", "raw": "{\"query\":\"mutation($t:TargetKindGql!,$w:WorkloadKindGql!,$i:Int!){ run(target:$t, workload:$w, iterations:$i){ runId target latency{ p50 p99 } } }\",\"variables\":{\"t\":\"FIREDANCER\",\"w\":\"TX_EXECUTION\",\"i\":100000}}" }
+      }
+    },
+    {
+      "name": "Mutation: runSuite (all targets)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/graphql",
+        "body": { "mode": "raw", "raw": "{\"query\":\"mutation { runSuite(workload: TX_EXECUTION, iterations: 100000){ target latency{ p50 } } }\"}" }
+      }
+    },
+    {
+      "name": "Query: compare",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/graphql",
+        "body": { "mode": "raw", "raw": "{\"query\":\"{ compare(workload: TX_EXECUTION, baseline: AGAVE, candidate: FIREDANCER){ baselineP50 candidateP50 speedup improvementPct winner } }\"}" }
+      }
+    },
+    {
+      "name": "Query: recommendations",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/graphql",
+        "body": { "mode": "raw", "raw": "{\"query\":\"{ recommendations(baseline: AGAVE, candidate: FIREDANCER){ action urgency rationale } }\"}" }
+      }
+    },
+    {
+      "name": "Query: recent",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/graphql",
+        "body": { "mode": "raw", "raw": "{\"query\":\"{ recent(limit: 12){ runId target workload latency{ p50 } } }\"}" }
+      }
+    },
+    {
+      "name": "Subscription: benchEvents (ws://{{baseUrl}}/graphql/ws)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/graphql/ws",
+        "description": "GraphQL-WS subscription. Connect a WebSocket client to ws://localhost:8080/graphql/ws and send: subscription { benchEvents { event target workload p50Ns winner speedup at } }"
+      }
+    }
+  ]
+}

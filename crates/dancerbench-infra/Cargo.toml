@@ -1,0 +1,19 @@
+[package]
+name = "dancerbench-infra"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "In-memory adapters and deterministic simulated targets for DancerBench."
+
+[dependencies]
+dancerbench-types = { workspace = true }
+dancerbench-core = { workspace = true }
+async-trait = { workspace = true }
+chrono = { workspace = true }
+futures = { workspace = true }
+parking_lot = { workspace = true }
+tokio = { workspace = true }
+tokio-stream = { workspace = true }

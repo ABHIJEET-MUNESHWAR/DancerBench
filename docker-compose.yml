@@ -1,0 +1,21 @@
+services:
+  dancerbench:
+    build: .
+    image: dancerbench:latest
+    ports:
+      - "8080:8080"
+    environment:
+      DB_HOST: 0.0.0.0
+      DB_PORT: "8080"
+      RUST_LOG: info
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:latest
+    profiles: ["monitoring"]
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - dancerbench

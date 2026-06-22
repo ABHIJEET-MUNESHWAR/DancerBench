@@ -1,0 +1,25 @@
+[package]
+name = "dancerbench-ai"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Result advisors for DancerBench: a deterministic heuristic plus an optional LLM narrative."
+
+[features]
+default = []
+llm = ["dep:reqwest", "dep:serde_json"]
+
+[dependencies]
+dancerbench-types = { workspace = true }
+dancerbench-core = { workspace = true }
+async-trait = { workspace = true }
+serde = { workspace = true }
+tracing = { workspace = true }
+reqwest = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+
+[dev-dependencies]
+tokio = { workspace = true }
