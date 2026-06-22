@@ -4,3 +4,4 @@
 .env
 .DS_Store
 /docs/flamegraph.svg
+.idea
