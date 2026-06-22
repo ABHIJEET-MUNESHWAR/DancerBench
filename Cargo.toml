@@ -32,7 +32,9 @@ parking_lot = "0.12"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter", "json", "fmt"] }
 metrics = "0.23"
-metrics-exporter-prometheus = "0.15"
+# default-features disabled to drop the optional HTTP listener (hyper-tls -> native-tls -> openssl-sys);
+# metrics are rendered through the axum /metrics handler, so the listener is not needed.
+metrics-exporter-prometheus = { version = "0.15", default-features = false }
 async-graphql = { version = "7", features = ["chrono"] }
 async-graphql-axum = "7"
 axum = { version = "0.8", features = ["macros", "ws"] }
